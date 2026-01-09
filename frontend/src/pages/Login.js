@@ -2,27 +2,26 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
 export default function Login() {
-  const [showPassword, setShowPassword] = useState(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
 
   const navigate = useNavigate();
 
   const handleSubmit = (e) => {
-    e.preventDefault(); // ✅ stop refresh
+    e.preventDefault();
 
-    if (!email || !password) {
+    if (!email.trim() || !password.trim()) {
       setError("Please enter both email and password");
       return;
     }
 
     setError("");
 
-    // ✅ simple login
+    // Simple milestone login
     localStorage.setItem("isLoggedIn", "true");
 
-    // ✅ go to dashboard
     navigate("/dashboard");
   };
 
@@ -37,7 +36,7 @@ export default function Login() {
           <h2 className="text-4xl font-extrabold leading-tight">
             Modern Digital <br /> Banking Dashboard
           </h2>
-          <p className="mt-4 text-blue-100 max-w-md">
+          <p className="mt-4 text-blue-100">
             Unify all your accounts, track transactions, and manage finances securely.
           </p>
         </div>
@@ -49,12 +48,8 @@ export default function Login() {
       <div className="flex items-center justify-center p-6">
         <div className="w-full max-w-md bg-white rounded-2xl shadow-xl p-8">
 
-          <h2 className="text-2xl font-bold text-gray-800">
-            Welcome back
-          </h2>
-          <p className="text-gray-500 mt-1">
-            Sign in to access your dashboard
-          </p>
+          <h2 className="text-2xl font-bold text-gray-800">Welcome back</h2>
+          <p className="text-gray-500 mt-1">Sign in to access your dashboard</p>
 
           <form onSubmit={handleSubmit} className="mt-6 space-y-5">
 
@@ -78,15 +73,15 @@ export default function Login() {
                   type={showPassword ? "text" : "password"}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full px-4 py-3 rounded-lg border"
+                  className="w-full px-4 py-3 rounded-lg border pr-16"
                   placeholder="••••••••"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-sm text-blue-600"
                 >
-                  {showPassword ? "🙈" : "👁️"}
+                  {showPassword ? "Hide" : "Show"}
                 </button>
               </div>
             </div>
